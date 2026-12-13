@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Gram Tax</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>🏡 Smart Gram Tax</h2>
+            <p>Your Digital Tax Companion</p>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <button class="menu-button active" data-page="homePage">
+                🏠 Home
+            </button>
+
+            <button class="menu-button" data-page="complaintPage">
+                💬 Voice Complaint Assistant
+            </button>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <p>Made for Rural Communities ❤️</p>
+            <small>Student Project Prototype</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HOME PAGE -->
+        <section id="homePage" class="page-section active-page">
+
+            <header>
+                <h1>Welcome to Smart Gram Tax</h1>
+                <p>Digital House Tax Assistance for Rural Communities</p>
+            </header>
+
+            <!-- WELCOME SECTION -->
+            <div class="welcome-section">
+                <h2>ನಮಸ್ಕಾರ! Welcome!</h2>
+                <p>Your simple voice assistant for house tax information.</p>
+            </div>
+
+
+            <!-- HOW WE CAN HELP SECTION -->
+            <div class="quick-access">
+
+                <h2>How We Can Help</h2>
+
+                <p class="quick-access-subtitle">
+                    Here are the services available to help you.
+                </p>
+
+                <div class="quick-access-grid">
+
+                    <div class="quick-card">
+                        <div class="quick-icon">🎙️</div>
+                        <h3>Voice Assistant</h3>
+                        <p>Ask questions about your house tax.</p>
+                    </div>
+
+                    <div class="quick-card">
+                        <div class="quick-icon">🏠</div>
+                        <h3>Property Details</h3>
+                        <p>Check your house tax information.</p>
+                    </div>
+
+                    <div class="quick-card">
+                        <div class="quick-icon">💰</div>
+                        <h3>Tax Information</h3>
+                        <p>Understand your annual and pending tax.</p>
+                    </div>
+
+                    <div class="quick-card">
+                        <div class="quick-icon">💬</div>
+                        <h3>Complaint Assistance</h3>
+                        <p>Get help preparing a complaint.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD -->
+            <div class="dashboard">
+
+                <!-- LEFT COLUMN -->
+                <section class="left-panel">
+
+                    <!-- PROPERTY SEARCH -->
+                    <div class="property-box">
+
+                        <h3>🏠 Property Information</h3>
+
+                        <p>
+                            Enter your Property ID to get your tax details.
+                        </p>
+
+                        <input
+                            type="text"
+                            id="propertyId"
+                            placeholder="Example: SGT101"
+                        >
+
+                        <button id="searchButton">
+                            Check Tax Details
+                        </button>
+
+                    </div>
+
+
+                    <!-- TAX INFORMATION -->
+                    <div id="taxDetails" class="tax-details"></div>
+
+
+                    <!-- PAYMENT LINK -->
+                    <div id="paymentLink" style="display: none;">
+
+                        <a
+                            href="https://bsk.karnataka.gov.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Visit Official Bapuji Seva Kendra Website
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RIGHT COLUMN -->
+                <section class="right-panel">
+
+                    <!-- LANGUAGE SELECTION -->
+                    <div class="language-selector">
+
+                        <h3>🌐 Choose Your Language</h3>
+
+                        <select id="languageSelect">
+                            <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+                            <option value="en-IN">English</option>
+                            <option value="hi-IN">हिन्दी (Hindi)</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- VOICE ASSISTANT -->
+                    <div class="voice-control">
+
+                        <h3>🎤 Voice Assistant</h3>
+
+                        <button id="voiceButton">
+                            <span class="mic-icon">🎙</span>
+                            <span>Start Speaking</span>
+                        </button>
+
+                        <p id="message">
+                            Click the microphone to ask a question.
+                        </p>
+
+                    </div>
+
+
+                    <!-- VOICE ASSISTANT RESPONSE -->
+                    <div class="voice-answer-card">
+
+                        <h2>Voice Assistant Response</h2>
+
+                        <p class="subtitle">
+                            Your answer in three languages
+                        </p>
+
+                        <div class="language-box kannada">
+                            <h3>ಕನ್ನಡ</h3>
+                            <p id="kannadaAnswer">
+                                ನಿಮ್ಮ ಉತ್ತರ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.
+                            </p>
+                        </div>
+
+                        <div class="language-box english">
+                            <h3>English</h3>
+                            <p id="englishAnswer">
+                                Your answer will appear here.
+                            </p>
+                        </div>
+
+                        <div class="language-box hindi">
+                            <h3>हिन्दी</h3>
+                            <p id="hindiAnswer">
+                                आपका उत्तर यहाँ दिखाई देगा।
+                            </p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- VOICE COMPLAINT PAGE -->
+        <section id="complaintPage" class="page-section">
+
+            <header>
+                <h1>Voice Complaint Assistant</h1>
+                <p>Tell us your house-tax problem in your own words.</p>
+            </header>
+
+            <div class="feature-container">
+
+                <div class="feature-icon">💬</div>
+
+                <h2>How can we help you?</h2>
+
+                <p>
+                    Describe your house-tax problem.
+                    We will help prepare a complaint in simple language.
+                </p>
+
+                <textarea
+                    id="complaintText"
+                    placeholder="Describe your house-tax problem here..."
+                    rows="5"
+                ></textarea>
+
+                <button id="recordComplaintButton">
+                    🎙 Speak Your Complaint
+                </button>
+
+                <button id="generateComplaintButton">
+                    Generate Complaint
+                </button>
+
+                <div id="complaintResult"></div>
+
+                <button
+                    id="copyComplaintButton"
+                    type="button"
+                    style="display: none;"
+                >
+                    📋 Copy Complaint
+                </button>
+
+                <p id="copyMessage"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>Smart Gram Tax | Student Project Prototype</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

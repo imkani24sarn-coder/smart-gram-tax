@@ -1,0 +1,1023 @@
+
+/* GENERAL */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f6ef;
+    color: #263a30;
+    line-height: 1.6;
+}
+
+
+/* MAIN APPLICATION LAYOUT */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* LEFT SIDEBAR */
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: linear-gradient(180deg, #123f31, #1b6249);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 18px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.sidebar-brand {
+    text-align: center;
+    padding: 12px 5px 35px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.sidebar-brand h2 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.sidebar-brand p {
+    color: #d0e5d8;
+    font-size: 12px;
+}
+
+.sidebar-menu {
+    margin-top: 35px;
+    flex: 1;
+}
+
+.menu-heading {
+    color: #a9c9b8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 0 12px 15px;
+}
+
+.menu-button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 15px 14px;
+    margin: 8px 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #e2eee6;
+    border: none;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.menu-button:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateX(3px);
+}
+
+.menu-button.active {
+    background: #f5f6ef;
+    color: #176348;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.sidebar-footer {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 20px;
+    color: #d6e8dd;
+    font-size: 12px;
+}
+
+.sidebar-footer small {
+    display: block;
+    margin-top: 5px;
+    color: #a9c9b8;
+}
+
+
+/* MAIN CONTENT */
+
+.main-content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    min-width: 0;
+    padding: 28px 35px;
+}
+
+.main-content header {
+    background: linear-gradient(135deg, #123f31, #20745a);
+    color: white;
+    text-align: left;
+    padding: 28px 32px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(38,70,52,0.1);
+}
+
+.main-content header h1 {
+    font-size: 29px;
+    margin-bottom: 5px;
+}
+
+.main-content header p {
+    color: #e1eee7;
+    font-size: 14px;
+}
+
+
+/* PAGE NAVIGATION */
+
+.page-section {
+    display: none;
+}
+
+.page-section.active-page {
+    display: block;
+}
+
+
+/* WELCOME */
+
+.welcome-section {
+    text-align: center;
+    margin: 15px 0 28px;
+}
+
+.welcome-section h2 {
+    color: #174d3b;
+    font-size: 29px;
+}
+
+.welcome-section p {
+    color: #748078;
+    margin-top: 5px;
+}
+
+
+/* DASHBOARD */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.left-panel,
+.right-panel {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* CARDS */
+
+.language-selector,
+.property-box,
+.voice-control,
+.voice-answer-card,
+.tax-details {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 17px;
+    border: 1px solid #e9eee8;
+    box-shadow: 0 5px 20px rgba(38,70,52,0.07);
+}
+
+
+/* LANGUAGE SELECTOR */
+
+.language-selector {
+    text-align: center;
+}
+
+.language-selector h3,
+.property-box h3,
+.voice-control h3 {
+    color: #205d46;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+#languageSelect {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d5e1d8;
+    border-radius: 10px;
+    background: #f8faf6;
+    font-size: 16px;
+    color: #294537;
+}
+
+
+/* BUTTONS */
+
+button {
+    background: linear-gradient(135deg, #176348, #258363);
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #124d39;
+    transform: translateY(-2px);
+}
+
+
+/* VOICE ASSISTANT */
+
+.voice-control {
+    text-align: center;
+}
+
+#voiceButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 220px;
+    margin: 15px auto;
+    padding: 10px 18px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #176348, #329875);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(23,99,72,0.2);
+}
+
+#voiceButton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(23,99,72,0.3);
+}
+
+.mic-icon {
+    font-size: 21px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+}
+
+.voice-control #message {
+    background: #e8f3eb;
+    color: #176348;
+    padding: 13px;
+    border-radius: 10px;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* PROPERTY INFORMATION */
+
+.property-box {
+    text-align: center;
+}
+
+.property-box p {
+    color: #7b877f;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d5ded6;
+    border-radius: 9px;
+    font-size: 15px;
+    background: #fafcf9;
+    outline: none;
+    font-family: inherit;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #23815e;
+}
+
+
+/* RESPONSE CARD */
+
+.voice-answer-card {
+    border-top: 5px solid #20745a;
+}
+
+.voice-answer-card h2 {
+    text-align: center;
+    color: #174d3b;
+    font-size: 23px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #87918a;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+
+/* LANGUAGE ANSWERS */
+
+.language-box {
+    padding: 17px;
+    margin: 14px 0;
+    border-radius: 12px;
+    border-left: 5px solid #258363;
+}
+
+.language-box h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.language-box p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.kannada {
+    background: #edf6ee;
+}
+
+.kannada h3 {
+    color: #176348;
+}
+
+.english {
+    background: #eff3fb;
+    border-left-color: #6284bd;
+}
+
+.english h3 {
+    color: #42679f;
+}
+
+.hindi {
+    background: #fff5e9;
+    border-left-color: #d4954d;
+}
+
+.hindi h3 {
+    color: #a86c27;
+}
+
+
+/* TAX DETAILS */
+
+.tax-details {
+    text-align: left;
+}
+
+.tax-details h3 {
+    color: #205d46;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.tax-details p {
+    padding: 11px;
+    border-bottom: 1px solid #edf0eb;
+    font-size: 14px;
+}
+
+
+/* PAYMENT LINK */
+
+#paymentLink {
+    background: #e8f3eb;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 22px;
+    border: 1px solid #d4e6d8;
+}
+
+#paymentLink a {
+    color: #176348;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#paymentLink a:hover {
+    text-decoration: underline;
+}
+
+
+/* NEW FEATURE PAGES */
+
+.feature-container {
+    max-width: 850px;
+    margin: 35px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 22px;
+    text-align: center;
+    border: 1px solid #e9eee8;
+    box-shadow: 0 8px 28px rgba(38,70,52,0.08);
+}
+
+.feature-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f3eb;
+    border-radius: 22px;
+    font-size: 36px;
+}
+
+.feature-container h2 {
+    color: #174d3b;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.feature-container > p {
+    color: #7b877f;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+
+/* RECEIPT UPLOAD */
+
+.receipt-upload-area {
+    background: #f5f8f3;
+    border: 2px dashed #a9cbb5;
+    border-radius: 15px;
+    padding: 30px 20px;
+    margin: 25px 0;
+}
+
+.receipt-upload-area label {
+    display: block;
+    color: #176348;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.receipt-upload-area input {
+    max-width: 350px;
+    background: white;
+}
+
+.receipt-upload-area p {
+    font-size: 12px;
+    color: #87918a;
+    margin-top: 12px;
+}
+
+#explainReceiptButton {
+    min-width: 190px;
+}
+
+
+/* COMPLAINT ASSISTANT */
+
+#complaintText {
+    resize: vertical;
+    min-height: 140px;
+    margin: 15px 0;
+    text-align: left;
+}
+
+#recordComplaintButton,
+#generateComplaintButton {
+    margin: 8px;
+}
+
+#complaintResult,
+#receiptResult {
+    margin-top: 25px;
+    text-align: left;
+}
+
+
+/* FOOTER */
+
+.main-content footer {
+    background: #e8eee7;
+    text-align: center;
+    padding: 18px;
+    color: #68776d;
+    margin-top: 35px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .main-content {
+        margin-left: 220px;
+        width: calc(100% - 220px);
+        padding: 20px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .app-layout {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .sidebar-brand {
+        padding: 5px 5px 15px;
+    }
+
+    .sidebar-menu {
+        margin-top: 15px;
+    }
+
+    .menu-heading {
+        margin-bottom: 8px;
+    }
+
+    .menu-button {
+        display: inline-block;
+        width: auto;
+        margin: 4px 2px;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+    }
+
+    .main-content header {
+        padding: 22px;
+    }
+
+    .main-content header h1 {
+        font-size: 23px;
+    }
+
+    .welcome-section h2 {
+        font-size: 24px;
+    }
+
+    .feature-container {
+        padding: 25px 18px;
+        margin: 20px auto;
+    }
+
+}
+
+/* ==========================================
+   SMART GRAM TAX - DASHBOARD DESIGN UPGRADE
+========================================== */
+
+/* Smoother overall appearance */
+
+body {
+    background: #f4f6ef;
+}
+
+/* Main welcome banner */
+
+.main-content header {
+    background: linear-gradient(120deg, #103e30, #18765a);
+    border-radius: 20px;
+    padding: 30px 34px;
+    box-shadow: 0 8px 24px rgba(18, 63, 49, 0.14);
+}
+
+/* Welcome section */
+
+.welcome-section {
+    padding: 8px 0 12px;
+}
+
+.welcome-section h2 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.welcome-section p {
+    font-size: 15px;
+}
+
+/* Dashboard cards */
+
+.language-selector,
+.property-box,
+.voice-control,
+.voice-answer-card,
+.tax-details {
+    border: 1px solid #e5ebe4;
+    border-radius: 19px;
+    box-shadow: 0 5px 22px rgba(30, 65, 45, 0.055);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.language-selector:hover,
+.property-box:hover,
+.voice-control:hover,
+.voice-answer-card:hover,
+.tax-details:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(30, 65, 45, 0.09);
+}
+
+/* Card headings */
+
+.language-selector h3,
+.property-box h3,
+.voice-control h3,
+.tax-details h3 {
+    font-weight: 700;
+    letter-spacing: 0.1px;
+}
+
+/* Language dropdown */
+
+#languageSelect {
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#languageSelect:focus {
+    border-color: #258363;
+    box-shadow: 0 0 0 3px rgba(37, 131, 99, 0.10);
+    outline: none;
+}
+
+/* Voice assistant button */
+
+#voiceButton {
+    min-height: 52px;
+    font-size: 16px;
+    letter-spacing: 0.2px;
+}
+
+/* Input fields */
+
+input,
+textarea {
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #23815e;
+    box-shadow: 0 0 0 3px rgba(35, 129, 94, 0.10);
+}
+
+/* Language response boxes */
+
+.language-box {
+    border-radius: 13px;
+    padding: 19px;
+    transition: transform 0.2s;
+}
+
+.language-box:hover {
+    transform: translateX(3px);
+}
+
+/* Sidebar improvement */
+
+.sidebar {
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.07);
+}
+
+.sidebar-brand h2 {
+    letter-spacing: -0.4px;
+}
+
+.menu-button {
+    transition: all 0.25s ease;
+}
+
+/* Footer */
+
+.main-content footer {
+    border: 1px solid #e2e9e1;
+    background: #edf2eb;
+}
+
+/* Better small-screen spacing */
+
+@media (max-width: 900px) {
+    .dashboard {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .welcome-section h2 {
+        font-size: 23px;
+    }
+
+    .main-content header {
+        border-radius: 15px;
+        padding: 22px;
+    }
+
+    .language-selector,
+    .property-box,
+    .voice-control,
+    .voice-answer-card,
+    .tax-details {
+        padding: 19px;
+    }
+}
+
+/* QUICK ACCESS SECTION */
+
+.quick-access {
+    margin: 25px 0 30px;
+}
+
+.quick-access > h2 {
+    color: #174d3b;
+    font-size: 22px;
+}
+
+.quick-access-subtitle {
+    color: #7b877f;
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+.quick-access-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.quick-card {
+    background: white;
+    padding: 19px 15px;
+    border-radius: 15px;
+    border: 1px solid #e5ebe4;
+    box-shadow: 0 4px 15px rgba(30,65,45,0.05);
+    transition: 0.25s;
+}
+
+.quick-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(30,65,45,0.10);
+}
+
+.quick-icon {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.quick-card h3 {
+    color: #205d46;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.quick-card p {
+    color: #7b877f;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+    .quick-access-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .quick-access-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+/* ==========================================
+   PROPERTY TAX RESULTS DESIGN
+========================================== */
+
+.tax-result-header {
+    margin-bottom: 20px;
+}
+
+.tax-result-header h3 {
+    color: #174b38;
+    margin-bottom: 6px;
+}
+
+.tax-result-header p {
+    color: #666;
+    font-size: 14px;
+}
+
+.property-info {
+    background: #f5f6ef;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.property-info p,
+.tax-extra-info p {
+    margin: 9px 0;
+    color: #333;
+}
+
+.tax-section-heading {
+    color: #174b38;
+    margin-bottom: 12px;
+}
+
+.tax-amount-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.tax-amount-card {
+    background: #edf5ef;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tax-amount-card span {
+    color: #555;
+    font-size: 13px;
+}
+
+.tax-amount-card strong {
+    color: #174b38;
+    font-size: 20px;
+}
+
+.pending-card {
+    background: #fff3e5;
+}
+
+.pending-card strong {
+    color: #b45b18;
+}
+
+.tax-extra-info {
+    background: #f5f6ef;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .tax-amount-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   UPDATED SMART GRAM TAX DASHBOARD LAYOUT
+========================================== */
+
+/* Two balanced dashboard columns */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* Left and right panels */
+
+.left-panel,
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Property search card */
+
+.property-box {
+    width: 100%;
+}
+
+/* Tax details card */
+
+.tax-details {
+    width: 100%;
+}
+
+/* Tax amount cards */
+
+.tax-amount-grid {
+    grid-template-columns: 1fr;
+}
+
+/* Right-side language and voice cards */
+
+.language-selector,
+.voice-control,
+.voice-answer-card {
+    width: 100%;
+}
+
+/* Payment link */
+
+#paymentLink {
+    width: 100%;
+}
+
+/* Tablet layout */
+
+@media (max-width: 900px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .tax-amount-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .tax-amount-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
